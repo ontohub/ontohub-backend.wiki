@@ -11,7 +11,7 @@ The following repositories are needed:
 - [hets-rabbitmq-wrapper](https://github.com/ontohub/hets-rabbitmq-wrapper)
 - [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
 
-## Initialise backend repositories
+## Initialize backend repositories
 
 To use the local repository of the `ontohub-models` gem, run the following command:
 
@@ -25,7 +25,7 @@ In each repository (except `ontohub-frontend`) run the following command to inst
 bundle install
 ```
 
-## Initialise frontend repository
+## Initialize frontend repository
 
 Run the following commands (Node.js must be installed):
 
