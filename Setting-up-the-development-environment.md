@@ -11,16 +11,28 @@ The following repositories are needed:
 - [hets-rabbitmq-wrapper](https://github.com/ontohub/hets-rabbitmq-wrapper)
 - [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
 
-## Initialise repositories
+## Initialise backend repositories
 
 To use the local repository of the `ontohub-models` gem, run the following command:
 
-```
+```sh
 bundle config local.ontohub-models <path to the ontohub-models repository>
 ```
 
-In each repository (**except `ontohub-frontend`**) run the following command to install all the dependencies:
+In each repository (except `ontohub-frontend`) run the following command to install all the dependencies:
 
-```
+```sh
 bundle install
+```
+
+## Initialise frontend repository
+
+Run the following commands (Node.js must be installed):
+
+```sh
+mkdir "$HOME/.npm-packages"
+echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
+npm install -g ember-cli # installs the ember.js command line tool
+npm install # install npm dependencies
+bower install # install bower dependencies
 ```
