@@ -19,13 +19,16 @@ This is not sorted/grouped properly, but it's a start:
 * elasticsearch-*: models (chewy instead of elasticsearch-rails)
 * gitlab_git: backend
 
+--
 
 * d3/sigmajs: frontend
 * ace: frontend
 
+--
 
 * invoker: development (not bundled)
 
+--
 
 * database_cleaner: tests
 * faker: tests
@@ -36,15 +39,18 @@ This is not sorted/grouped properly, but it's a start:
 * vcr: tests - hets-ontohub-adapter, hets-rabbitmq-wrapper
 * webmock: tests - hets-ontohub-adapter, hets-rabbitmq-wrapper
 
+--
 
 * puma: backend
 * puma-worker-killer: backend
 * exception_notification: backend?
 
+--
 
 * eye: separately?
 * capistrano: separately?
 
+--
 
 * awesome_print: ruby-all
 * pry: ruby-all
