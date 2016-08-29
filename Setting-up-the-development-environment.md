@@ -27,7 +27,7 @@ bundle install
 
 ## Initialize frontend repository
 
-Run the following commands (Node.js must be installed):
+Run the following commands (Node.js must be installed) in the frontend repository:
 
 ```sh
 mkdir "$HOME/.npm-packages"
