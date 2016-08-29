@@ -11,9 +11,15 @@ The following repositories are needed:
 - [hets-rabbitmq-wrapper](https://github.com/ontohub/hets-rabbitmq-wrapper)
 - [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
 
-## Initializing each repository
+## Initialise repositories
 
-Before use, in each repository run the following command to install all the dependencies:
+To use the local repository of the `ontohub-models` gem, run the following command:
+
+```
+bundle config local.ontohub-models <path to the ontohub-models repository>
+```
+
+In each repository run the following command to install all the dependencies:
 
 ```
 bundle install
