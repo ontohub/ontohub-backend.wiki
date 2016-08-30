@@ -19,7 +19,7 @@ To use the local repository of the `ontohub-models` gem, run the following comma
 bundle config local.ontohub-models <path to the ontohub-models repository>
 ```
 
-In each repository (except `ontohub-frontend`) run the following command to install all the dependencies:
+In each repository (except `ontohub-frontend`), starting with `ontohub-models`, run the following command to install all the dependencies:
 
 ```sh
 bundle install
