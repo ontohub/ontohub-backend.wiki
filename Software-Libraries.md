@@ -21,6 +21,8 @@ This is not sorted/grouped properly, but it's a start:
 
 --
 
+* emberjs: frontend
+* foundation: frontend
 * d3/sigmajs: frontend
 * ace: frontend
 
