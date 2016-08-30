@@ -33,7 +33,7 @@ Run the following commands (Node.js must be installed) in the frontend repositor
 mkdir "$HOME/.npm-packages"
 echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
 echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
-npm install -g ember-cli # installs the ember.js command line tool
+npm install -g ember-cli bower # installs the ember.js command line tool and bower
 npm install # install npm dependencies
 bower install # install bower dependencies
 ```
