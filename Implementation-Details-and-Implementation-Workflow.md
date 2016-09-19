@@ -17,3 +17,9 @@ To create a new model with a generator, you can just run, for example,
 rails g model Repository name:string slug:string description:text created_at:datetime updated_at:datetime
 ```
 which creates a Sequel model (without any plugins), a factory and a spec file.
+
+
+## Workflow
+Sometimes, we need to add temporary code that must be included in a near-production or production state but removed some time later.
+In this case, add a code-comment leading with the keyword `TEMPORARY` with an optional short description of when this is supposed to be removed.
+Right after merging the pull request, add an issue to delete the temporary code referencing the temporary lines of code (at the merge commit).
