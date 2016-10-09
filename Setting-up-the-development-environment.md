@@ -22,7 +22,17 @@ The following repositories are needed:
     This is an rbenv plugin that allows you to omit the `bundle exec` part of a command for projects handled by bundler.
   * Install **ruby** by running `rbenv install $(cat .ruby-version)` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
   * Install **bundler**: `gem install bundler`.
-  * Install **rubocop**: `gem install rubocop`.
+  * Install **[rubocop](https://github.com/bbatsov/rubocop)** linter: `gem install rubocop`.
+  * Install **[scss-lint](https://github.com/brigade/scss-lint)** linter: `gem install scss_lint`.
+    This one is actually used in the frontend development, but it is a ruby gem.
+* Install frontend dependencies (Javascript):
+  * Install **npm**:
+    * *macOS*: `brew install nodejs`.
+    * *Arch Linux*: `sudo pacman -Sy nodejs`.
+    * *Ubuntu Linux*: `sudo apt-get install nodejs`.
+  * Install **[ESLint](http://eslint.org) linter**: `npm install -g eslint`.
+  * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `npm install -g ember-cli`.
+  * Install **[Bower package manager](https://www.npmjs.com/package/bower)**: `npm install -g bower`.
 * Install **PostgreSQL** and create the databases:
   * Installation
     * *macOS*:
@@ -82,13 +92,12 @@ bundle install
 
 ## Initialize frontend repository
 
-Run the following commands (Node.js must be installed) in the frontend repository:
+Run the following commands (Node.js, ember-cli and bower must be installed) in the frontend repository:
 
 ```sh
 mkdir "$HOME/.npm-packages"
 echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
 echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
-npm install -g ember-cli bower # installs the ember.js command line tool and bower
 npm install # install npm dependencies
 bower install # install bower dependencies
 ```
