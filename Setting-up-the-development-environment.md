@@ -40,8 +40,6 @@ The following repositories are needed:
   * Create the test databases by running `RAILS_ENV=test rails db:create && RAILS_ENV=test rails db:migrate` in each directory of the projects
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
-    * [ontohub-git-shell](https://github.com/ontohub/ontohub-git-shell)
-    * [ontohub-rabbitmq-wrapper](https://github.com/ontohub/ontohub-rabbitmq-wrapper)
     * [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
 * Install **RabbitMQ** and plugins:
   * RabbitMQ
