@@ -1,5 +1,3 @@
-# Setting up the development environment
-
 ## Clone repositories
 
 The following repositories are needed:
