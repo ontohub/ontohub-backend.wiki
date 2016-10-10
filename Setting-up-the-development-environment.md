@@ -40,6 +40,8 @@ The following repositories are needed:
       Then, run `brew services start postgresql` to start it with every boot.
       You can disable starting it with every boot with `brew services stop postgresql`.
     * *Arch Linux*: `sudo pacman -Sy postgresql`.
+      To put it in autostart, run `sudo systemctl enable postgresql`.
+      To remove it from autostart, run `sudo systemctl disable postgresql`.
     * *Ubuntu Linux*: `sudo apt-get install postgresql`.
   * Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
   * Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
@@ -57,6 +59,8 @@ The following repositories are needed:
       To disable autostart, run `brew services stop rabbitmq`.
       If you want to run in manually in the foreground, run `rabbitmq-server`.
     * *Arch Linux*: `sudo pacman -Sy rabbitmq`.
+      To put it in autostart, run `sudo systemctl enable rabbitmq`.
+      To remove it from autostart, run `sudo systemctl disable rabbitmq`.
     * *Ubuntu Linux*: `sudo apt-get install rabbitmq-server`
   * Enable the plugin `rabbitmq_recent_history_exchange`:
     * *macOS*: `/usr/local/opt/rabbitmq/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
@@ -70,6 +74,8 @@ The following repositories are needed:
     To put it in autostart, run `brew services start elasticsearch`.
     To remove it from autostart, run `brew services stop elasticsearch`.
   * *Arch Linux*: `sudo pacman -Sy elasticsearch`.
+    To put it in autostart, run `sudo systemctl enable elasticsearch`.
+    To remove it from autostart, run `sudo systemctl disable elasticsearch`.
   * *Ubuntu Linux*: Install from APT repository as described on the [Elasticsearch installation page](https://www.elastic.co/guide/en/elasticsearch/reference/5.0/deb.html).
 * Install **Hets**:
   * *macOS*: First, obtain the package repository with `brew tap spechub/hets` and then, install Hets with `brew install hets-desktop` (with GUI) or `brew install hets-server` (without GUI).
