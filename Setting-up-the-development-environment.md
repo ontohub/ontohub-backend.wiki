@@ -28,7 +28,7 @@ The following repositories are needed:
 * Install frontend dependencies (Javascript):
   * Install **npm**:
     * *macOS*: `brew install nodejs`.
-    * *Arch Linux*: `sudo pacman -Sy nodejs`.
+    * *Arch Linux*: `sudo pacman -Sy nodejs nodejs-legacy npm`.
     * *Ubuntu Linux*: `sudo apt-get install nodejs npm`.
   * Install **[ESLint](http://eslint.org) linter**: `npm install -g eslint`.
   * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `npm install -g ember-cli`.
