@@ -108,6 +108,6 @@ echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
 ```
 Restart your shell and run the following commands in the frontend repository directory:
 ```sh
-yarn install # install build dependencies
+yarn install --pure-lockfile # install build dependencies
 bower install # install runtime dependencies
 ```
