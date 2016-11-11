@@ -32,6 +32,7 @@ The following repositories are needed:
     * *Ubuntu Linux*: `sudo apt-get install nodejs nodejs-legacy npm`.
   * Install **[ESLint](http://eslint.org) linter**: `npm install -g eslint`.
   * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `npm install -g ember-cli`.
+  * Install **[Yarn package manager](https://www.npmjs.com/package/yarn)**: `npm install -g yarn`
   * Install **[Bower package manager](https://www.npmjs.com/package/bower)**: `npm install -g bower`.
 * Install **PostgreSQL** and create the databases:
   * Installation
@@ -98,12 +99,15 @@ bundle install
 
 ## Initialize frontend repository
 
-Run the following commands (Node.js, ember-cli and bower must be installed) in the frontend repository:
+Run the following commands (Node.js, ember-cli, yarn and bower must be installed) in the frontend repository:
 
 ```sh
 mkdir "$HOME/.npm-packages"
 echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
 echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
-npm install # install npm dependencies
-bower install # install bower dependencies
+```
+Restart your shell and run the following commands in the frontend repository directory:
+```sh
+yarn install # install build dependencies
+bower install # install runtime dependencies
 ```
