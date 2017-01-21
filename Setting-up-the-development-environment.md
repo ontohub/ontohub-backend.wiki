@@ -26,14 +26,12 @@ The following repositories are needed:
   * Install **[scss-lint](https://github.com/brigade/scss-lint)** linter: `gem install scss_lint`.
     This one is actually used in the frontend development, but it is a ruby gem.
 * Install frontend dependencies (Javascript):
-  * Install **npm**:
-    * *macOS*: `brew install nodejs`.
-    * *Arch Linux*: `sudo pacman -Sy nodejs`.
-    * *Ubuntu Linux*: `sudo apt-get install nodejs nodejs-legacy npm`.
-  * Install **[ESLint](http://eslint.org) linter**: `npm install -g eslint`.
-  * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `npm install -g ember-cli`.
-  * Install **[Yarn package manager](https://www.npmjs.com/package/yarn)**: `npm install -g yarn`
-  * Install **[Bower package manager](https://www.npmjs.com/package/bower)**: `npm install -g bower`.
+  * Install **[Yarn package manager](https://yarnpkg.com/en/docs/install)**
+  * Now would be the time, if you [want to change yarn's global install directory](#configure-the-global-yarn-package-directory).
+  * Install **[ESLint](http://eslint.org) linter**: `yarn global add eslint`.
+  * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `yarn global add ember-cli`.
+  * Install **[Bower package manager](https://www.npmjs.com/package/bower)**: `yarn global add bower`.
+
 * Install **PostgreSQL** and create the databases:
   * Installation
     * *macOS*:
@@ -97,17 +95,24 @@ In each repository (except `ontohub-frontend`), starting with `ontohub-models`, 
 bundle install
 ```
 
-## Initialize frontend repository
+## Configure the global yarn package directory
 
-Run the following commands (Node.js, ember-cli, yarn and bower must be installed) in the frontend repository:
+By default, yarn uses the same directories, that npm uses. This usually means that root is required to install new packages. You can change the install path to e.g. `~/.npm-packages` by running the following commands:
 
 ```sh
 mkdir "$HOME/.npm-packages"
 echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
 echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
 ```
+
+## Initialize frontend repository
+
+Run the following commands (ember-cli, yarn and bower must be installed) in the frontend repository:
+
 Restart your shell and run the following commands in the frontend repository directory:
 ```sh
 yarn install --pure-lockfile # install build dependencies
 bower install # install runtime dependencies
 ```
+
+To start the frontend, run `ember serve`.
