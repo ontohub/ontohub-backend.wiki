@@ -18,7 +18,7 @@ The following repositories are needed:
   * Install **ruby-build** according to the [ruby-build homepage](https://github.com/rbenv/ruby-build#installation).
     We recommend installing it [as an rbenv plugin](https://github.com/rbenv/ruby-build#installing-as-an-rbenv-plugin-recommended).
     This allows you to build ruby versions with rbenv.
-  * Install **rbenv-bundler** according to the [rbenv-bundler homepage](https://github.com/carsomyr/rbenv-bundler).
+  * Optional: Install **rbenv-bundler** according to the [rbenv-bundler homepage](https://github.com/carsomyr/rbenv-bundler).
     This is an rbenv plugin that allows you to omit the `bundle exec` part of a command for projects handled by bundler.
   * Install **ruby** by running `rbenv install $(cat .ruby-version)` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
   * Install **bundler**: `gem install bundler`.
@@ -86,7 +86,7 @@ The following repositories are needed:
 To use the local repository of the `ontohub-models` gem, run the following command:
 
 ```sh
-bundle config local.ontohub-models <path to the ontohub-models repository>
+bundle config local.ontohub-models <absolute path to the ontohub-models repository>
 ```
 
 In each repository (except `ontohub-frontend`), starting with `ontohub-models`, run the following command to install all the dependencies:
@@ -107,12 +107,12 @@ echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
 
 ## Initialize frontend repository
 
-Run the following commands (ember-cli, yarn and bower must be installed) in the frontend repository:
+Run the following commands in the frontend repository:
 
 Restart your shell and run the following commands in the frontend repository directory:
 ```sh
-yarn install --pure-lockfile # install build dependencies
-bower install # install runtime dependencies
+yarn --pure-lockfile # install build dependencies
+yarn run bower install # install runtime dependencies
 ```
 
-To start the frontend, run `ember serve`.
+To start the frontend, run `yarn run ember serve`.
