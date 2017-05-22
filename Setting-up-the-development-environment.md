@@ -29,8 +29,7 @@ The following repositories are needed:
   * Install **[Yarn package manager](https://yarnpkg.com/en/docs/install)**
   * Now would be the time, if you [want to change yarn's global install directory](#configure-the-global-yarn-package-directory).
   * Install **[ESLint](http://eslint.org) linter**: `yarn global add eslint`.
-  * Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)**: `yarn global add ember-cli`.
-  * Install **[Bower package manager](https://www.npmjs.com/package/bower)**: `yarn global add bower`.
+  * Optional: Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)** (only needed if you want to create a new Ember App/Addon): `yarn global add ember-cli`.
 
 * Install **PostgreSQL** and create the databases:
   * Installation
