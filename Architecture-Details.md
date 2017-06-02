@@ -1,3 +1,8 @@
+# Architecture Diagram
+![architecture](https://cloud.githubusercontent.com/assets/339751/26712974/3e3fb33e-476a-11e7-97f3-a0c150b4c7c7.png)
+
+# Details
+
 ## Hets-RabbitMQ-Wrapper
 
 The Hets-RabbitMQ-Wrapper
@@ -6,11 +11,10 @@ One application listens to a specific queue of RabbitMQ, sends commands to Hets 
 The second application is a HTTP server that serves this file to the Ontohub component (Hets-Ontohub-Adapter) that parses the Hets output.
 A timeout should be specified for files that were stored but never retrieved and delete the file after the timeout.
 
-## Hets-Ontohub-Adapter
+## OMS Indexer
 
 This component requests the output of Hets at the HTTP server component and parses it.
-It creates the models and stores them in the PostgreSQL database.
-Furthermore, it creates the index for the search engine Elasticsearch.
+It creates the index for the search engine Elasticsearch.
 
 ## Ontohub-Backend
 
