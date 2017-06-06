@@ -40,7 +40,7 @@ The following repositories are needed:
     * *Arch Linux*: `sudo pacman -Sy postgresql`.
       To put it in autostart, run `sudo systemctl enable postgresql`.
       To remove it from autostart, run `sudo systemctl disable postgresql`.
-    * *Ubuntu Linux*: `sudo apt-get install postgresql`.
+    * *Ubuntu Linux*: `sudo apt-get install postgresql libpq-dev`.
   * Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
   * Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
   * Create the development database by running `rails db:create && rails db:migrate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
