@@ -1,35 +1,119 @@
 # Architecture Diagram
-![architecture](https://cloud.githubusercontent.com/assets/339751/26712974/3e3fb33e-476a-11e7-97f3-a0c150b4c7c7.png)
+![architecture](https://user-images.githubusercontent.com/339751/27691571-af0a5ea4-5ce4-11e7-9377-eca8e56feae4.png)
+
+The above diagram displays the general architecture of the Ontohub Application.
+It presents all essential layers and components.
+The layers are the [OOR architectural layers](http://www.oor.net):
+* *Presentation* for user interaction
+* *Integration* and *administration* for controlling the whole application
+* *Persistance* for storing OMS data
+* *Find* for efficient searching
+* *Parsing and static analysis* and *inference* for evaluation of OMS.
+
+The colours of the components have special meaning concerning the implementation:
+* *Blue* is for components to which we contributed a significant amount of code
+* *Yellow* is for external components that we use (only interface to)
+* *Grey* is for external components that are not a focus for the near future, but planned for the long term development
+* *Opaque/solid* is for components that we already started implementing
+* *Transparent* is for components that are planned but not implemented at all.
+
+The farther to the right a component is, the closer it is to actual user interaction.
+Components on the left, however, are hidden from the end user.
+
+# Components
+To the right of the diagram, there is the **frontend** which acts as the graphical user interface.
+It serves an HTML/Javascript Application in the user's browser and itself requests the data from the backend via HTTP/GraphQL.
+
+The **backend** is the central component of Ontohub.
+It serves two APIs: GraphQL for read and write operations and JSON API for read operations.
+The backend controls all actions in the application.
+It is coupled to
+* git repositories for OMS files
+* a PostgreSQL database for user-specific and OMS-related data
+* an Elasticsearch Index for quick lookups during search queries
+* (via RabbitMQ) several instances of Hets for evaluation of OMS.
+This component handles users, repositories, permissions etc.
+
+Each repository in the application is linked to one **git** repository that stores the versioned files.
+
+The rest of the application data (users, OMS details etc.) are stored in a **PostgreSQL** database.
+
+**RabbitMQ** recieves and queues jobs such that other components can take and perform a job.
+
+**Hets** evaluates OMS and is invoked by the **Hets-RabbitMQ-Wrapper** because Hets itself is not aware of such a message broker.
+The Hets-RabbitMQ-Wrapper takes a job and assigns it to Hets propery.
+The OMS details that Hets produces are stored directly into the PostgreSQL database.
+
+When Hets has finished performing an evaluation job, the **OMS-Indexer** fetches the OMS details from the database and stores them in the **Elasticsearch** index.
+
+As the last component, there is the **Git-Shell** which is sitting between SSH and a git repository.
+It checks whether or not a user has permission to write to a git repository or to read from it.
 
 # Details
 
-## Hets-RabbitMQ-Wrapper
+## Ontohub-Models
+Models for SQL databases according to the active record pattern.
+The persisted model classes of the Ontohub application are shared between different components (backend, OMS-Indexer), thus, they are developed in a separate library ([ontohub-models](https://github.com/ontohub/ontohub-models)).
 
-The Hets-RabbitMQ-Wrapper
-We split this component into two applications:
-One application listens to a specific queue of RabbitMQ, sends commands to Hets and writes the output into a file.
-The second application is a HTTP server that serves this file to the Ontohub component (Hets-Ontohub-Adapter) that parses the Hets output.
-A timeout should be specified for files that were stored but never retrieved and delete the file after the timeout.
+#### Notable libraries used
+* [rails](http://rubyonrails.org): The base framework
+* [sequel](http://sequel.jeremyevans.net): A powerful database toolkit
+* [devise](https://github.com/plataformatec/devise): Authentication library
 
-## OMS Indexer
-
-This component requests the output of Hets at the HTTP server component and parses it.
-It creates the index for the search engine Elasticsearch.
 
 ## Ontohub-Backend
 
-The main service that serves the data for the frontend and other clients via the JSON API.
+The main service that serves the data for the frontend and other clients via the GraphQL API and the JSON API.
+
+#### Notable libraries used
+* [rails](http://rubyonrails.org): The base framework
+* [ontohub-models](https://github.com/ontohub/ontohub-models) to use the models.
+* [puma](http://puma.io): Web-server
+* [gitlab_git](https://github.com/ontohub/gitlab_git): The git layer
+* [active_model_serializers](https://github.com/rails-api/active_model_serializers): The serialization library for JSON API
+* [config](https://github.com/railsconfig/config) allows to use `settings.local.yml`, `settings/development.yml`, `settings/development.local.yml`, etc.
+* [jwt](https://github.com/jwt/ruby-jwt): Authentication library for the API
+* [recaptcha](https://github.com/ambethia/recaptcha): Helpers for Google's reCAPTCHA API
+* [graphql](http://graphql-ruby.org): Library for GraphQL servers.
+* [graphql-batch](https://github.com/Shopify/graphql-batch) collects GraphQL queries and executes them batched to improve performance.
+
 
 ## Ontohub-Frontend
 
 The Web UI for the end user.
 
-## Ontohub-Models
+#### Notable libraries used
+* [lodash](https://lodash.com): Utility library
+* [react](https://facebook.github.io/react): The base framework
+* [semantic-ui-react](http://react.semantic-ui.com): CSS framework
+* [react-apollo](http://dev.apollodata.com/react): GraphQL request and store library
+* [react-css-transition-replace](https://github.com/marnusw/react-css-transition-replace): Enables animations for elements that replace other elements
+* [react-gravatar](https://github.com/KyleAMathews/react-gravatar): Library for rendering a gravatar profile image
+* [react-router-dom](https://reacttraining.com/react-router): URL router
+* [semver](https://github.com/npm/node-semver): Compare versions (by semantic versioning) - Used for the backend version check
+* [styled-components](https://www.styled-components.com): Style components in JS.
+* [zxcvbn](https://github.com/dropbox/zxcvbn): Password strength estimation - Used during sign up
 
-Models for SQL databases according to the active record pattern.
-These are shared between the Ontohub-Backend and the Hets-Ontohub-Adapter.
+
+## Hets-RabbitMQ-Wrapper
+
+This component listents to a specific queue of RabbitMQ.
+Whenever it receives a job, it sends the job to Hets, which in turn saves the result to the database.
+As soon as the Job completes, the Hets-RabbitMQ-Wrapper sends a job to the OMS indexer (via RabbitMQ) to append data to the search index.
+
+#### Notable libraries used
+* [bunny](http://rubybunny.info) to interface with RabbitMQ.
+
+
+## OMS-Indexer
+
+It creates the index for the search engine Elasticsearch.
+
+#### Notable libraries to be used
+* [ontohub-models](https://github.com/ontohub/ontohub-models) to use the models.
+
 
 ## Ontohub-Git-Shell
 
 Used for pulling and pushing of/to git repositories of Ontohub.
-Manages authorization.
+Manages authorisation.
