@@ -1,3 +1,4 @@
+
 ## Clone repositories
 
 The following repositories are needed:
@@ -11,25 +12,21 @@ The following repositories are needed:
 
 ## Set up the development dependencies
 * *macOS only*: Install **Homebrew** according to the "Install Homebrew" section at [http://brew.sh](http://brew.sh/).
+* *Debian only*: Install development libraries: `sudo apt-get install cmake libicu-dev`
 * Install **Ruby**:
-  * Install **rbenv** according to the [rbenv homepage](https://github.com/rbenv/rbenv#installation).
-    We recommend installing it by the [Basic GitHub Checkout](https://github.com/rbenv/rbenv#basic-github-checkout) because you can handle rbenv plugins more easily.
+  * Install **chruby** according to the [chruby homepage](https://github.com/postmodern/chruby#install).
     This allows you to have several independent ruby versions installed in your home directory.
-  * Install **ruby-build** according to the [ruby-build homepage](https://github.com/rbenv/ruby-build#installation).
-    We recommend installing it [as an rbenv plugin](https://github.com/rbenv/ruby-build#installing-as-an-rbenv-plugin-recommended).
-    This allows you to build ruby versions with rbenv.
-  * Optional: Install **rbenv-bundler** according to the [rbenv-bundler homepage](https://github.com/carsomyr/rbenv-bundler).
-    This is an rbenv plugin that allows you to omit the `bundle exec` part of a command for projects handled by bundler.
-  * Install **ruby** by running `rbenv install $(cat .ruby-version)` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
+  * Install **ruby-install** according to the [ruby-install homepage](https://github.com/postmodern/ruby-install#install).
+    This allows you to build ruby versions with chruby.
+  * Install **ruby** by running `ruby-install "ruby-$(cat .ruby-version)"` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
   * Install **bundler**: `gem install bundler`.
   * Install **[rubocop](https://github.com/bbatsov/rubocop)** linter: `gem install rubocop`.
-  * Install **[scss-lint](https://github.com/brigade/scss-lint)** linter: `gem install scss_lint`.
-    This one is actually used in the frontend development, but it is a ruby gem.
+  * Optional: Install **[httpie](https://github.com/jakubroztocil/httpie)** to get more beatuiful JSON output when making HTTP requests from the console.
+    Read their Readme file.
 * Install frontend dependencies (Javascript):
   * Install **[Yarn package manager](https://yarnpkg.com/en/docs/install)**
   * Now would be the time, if you [want to change yarn's global install directory](#configure-the-global-yarn-package-directory).
   * Install **[ESLint](http://eslint.org) linter**: `yarn global add eslint`.
-  * Optional: Install **[Ember-CLI](https://www.npmjs.com/package/ember-cli)** (only needed if you want to create a new Ember App/Addon): `yarn global add ember-cli`.
 
 * Install **PostgreSQL** and create the databases:
   * Installation
@@ -41,6 +38,13 @@ The following repositories are needed:
       To put it in autostart, run `sudo systemctl enable postgresql`.
       To remove it from autostart, run `sudo systemctl disable postgresql`.
     * *Ubuntu Linux*: `sudo apt-get install postgresql libpq-dev`.
+  * *Debian only*: Loosen the super user restrictions such that any user may connect to the database server as the super user: Let the following lines be the only uncommented lines in the `/etc/postgresql/X.Y/main/pg_hba.conf`
+      ```
+      local   all             all                                     trust
+      host    all             all             127.0.0.1/32            trust
+      host    all             all             ::1/128                 trust
+      ```
+      The first line is the most important line. We have changed `peer` to `trust`.
   * Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
   * Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
   * Create the development database by running `rails db:create && rails db:migrate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
@@ -114,4 +118,4 @@ yarn --pure-lockfile # install build dependencies
 yarn run bower install # install runtime dependencies
 ```
 
-To start the frontend, run `yarn run ember serve`.
+To start the frontend, run `yarn start`.
