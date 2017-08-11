@@ -117,3 +117,7 @@ It creates the index for the search engine Elasticsearch.
 
 Used for pulling and pushing of/to git repositories of Ontohub.
 Manages authorisation.
+
+# Models
+Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models.
+![models](https://user-images.githubusercontent.com/339751/29215397-2b4060e4-7eab-11e7-9540-1815e66f6cd1.png)
