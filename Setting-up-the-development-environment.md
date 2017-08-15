@@ -8,7 +8,8 @@ The following repositories are needed:
 - [ontohub-models](https://github.com/ontohub/ontohub-models)
 - [ontohub-git-shell](https://github.com/ontohub/ontohub-git-shell)
 - [hets-rabbitmq-wrapper](https://github.com/ontohub/hets-rabbitmq-wrapper)
-- [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
+- [gitlab_git](https://github.com/ontohub/gitlab_git)
+- [graphql-pundit](https://github.com/ontohub/graphql-pundit)
 
 ## Set up the development dependencies
 * *macOS only*: Install **Homebrew** according to the "Install Homebrew" section at [http://brew.sh](http://brew.sh/).
@@ -86,10 +87,12 @@ The following repositories are needed:
 
 ## Initialize backend repository
 
-To use the local repository of the `ontohub-models` gem, run the following command:
+To use the local repository of our gems, run the following command:
 
 ```sh
-bundle config local.ontohub-models <absolute path to the ontohub-models repository>
+bundle config --local local.ontohub-models <absolute path to the ontohub-models repository>
+bundle config --local local.gitlab_git <absolute path to the gitlab_git repository>
+bundle config --local local.graphql-pundit <absolute path to the graphql-pundit repository>
 ```
 
 In each repository (except `ontohub-frontend`), starting with `ontohub-models`, run the following command to install all the dependencies:
