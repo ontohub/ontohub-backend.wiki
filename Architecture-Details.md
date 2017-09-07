@@ -119,5 +119,5 @@ Used for pulling and pushing of/to git repositories of Ontohub.
 Manages authorisation.
 
 # Models
-Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models.
-![models](https://user-images.githubusercontent.com/339751/29215397-2b4060e4-7eab-11e7-9540-1815e66f6cd1.png)
+Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models. The greyed-out classes in the right are not yet implemented at all. Most of the other classes are in preparation, but don't have a public HTTP-API yet.
+![models](https://user-images.githubusercontent.com/339751/30169796-b05b05e8-93ed-11e7-966a-f755586d9706.png)
