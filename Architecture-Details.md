@@ -120,4 +120,4 @@ Manages authorisation.
 
 # Models
 Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models. The greyed-out classes in the right are not yet implemented at all. Most of the other classes are in preparation, but don't have a public HTTP-API yet.
-![models](https://user-images.githubusercontent.com/339751/30169796-b05b05e8-93ed-11e7-966a-f755586d9706.png)
+![models](https://user-images.githubusercontent.com/339751/30371366-a6c4c528-987a-11e7-83c4-0f69c9d26b7c.png)
