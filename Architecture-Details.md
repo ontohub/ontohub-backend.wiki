@@ -40,8 +40,8 @@ The rest of the application data (users, OMS details etc.) are stored in a **Pos
 
 **RabbitMQ** recieves and queues jobs such that other components can take and perform a job.
 
-**Hets** evaluates OMS and is invoked by the **Hets-RabbitMQ-Wrapper** because Hets itself is not aware of such a message broker.
-The Hets-RabbitMQ-Wrapper takes a job and assigns it to Hets propery.
+**Hets** evaluates OMS and is invoked by the **Hets-Agent** because Hets itself is not aware of such a message broker.
+The Hets-Agent takes a job and assigns it to Hets properly.
 The OMS details that Hets produces are stored directly into the PostgreSQL database.
 
 When Hets has finished performing an evaluation job, the **OMS-Indexer** fetches the OMS details from the database and stores them in the **Elasticsearch** index.
