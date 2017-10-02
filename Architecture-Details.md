@@ -95,11 +95,11 @@ The Web UI for the end user.
 * [zxcvbn](https://github.com/dropbox/zxcvbn): Password strength estimation - Used during sign up
 
 
-## Hets-RabbitMQ-Wrapper
+## HetsAgent
 
 This component listents to a specific queue of RabbitMQ.
 Whenever it receives a job, it sends the job to Hets, which in turn saves the result to the database.
-As soon as the Job completes, the Hets-RabbitMQ-Wrapper sends a job to the OMS indexer (via RabbitMQ) to append data to the search index.
+As soon as the Job completes, the HetsAgent sends a job to the OMS indexer (via RabbitMQ) to append data to the search index.
 
 #### Notable libraries used
 * [bunny](http://rubybunny.info) to interface with RabbitMQ.
