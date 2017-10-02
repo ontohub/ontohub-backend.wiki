@@ -7,7 +7,7 @@ The following repositories are needed:
 - [ontohub-frontend](https://github.com/ontohub/ontohub-frontend)
 - [ontohub-models](https://github.com/ontohub/ontohub-models)
 - [ontohub-git-shell](https://github.com/ontohub/ontohub-git-shell)
-- [hets-rabbitmq-wrapper](https://github.com/ontohub/hets-rabbitmq-wrapper)
+- [hets-agent](https://github.com/ontohub/hets-agent)
 - [gitlab_git](https://github.com/ontohub/gitlab_git)
 - [graphql-pundit](https://github.com/ontohub/graphql-pundit)
 
