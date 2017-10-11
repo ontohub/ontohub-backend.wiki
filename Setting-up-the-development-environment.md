@@ -46,7 +46,7 @@ The following repositories are needed:
       host    all             all             127.0.0.1/32            trust
       host    all             all             ::1/128                 trust
       ```
-      The first line is the most important line. We have changed `peer` to `trust`.
+      The first line is the most important line. We have changed `peer` to `trust`. Make sure that no line with `peer` remains. After these changes, run `sudo service postgresql restart`.
   * *All except Ubuntu >= 16.04*: Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
   * *All except Ubuntu >= 16.04*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
   * Create the development database by running `bundle exec rails db:recreate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
