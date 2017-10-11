@@ -118,8 +118,7 @@ Run the following commands in the frontend repository:
 
 Restart your shell and run the following commands in the frontend repository directory:
 ```sh
-yarn --pure-lockfile # install build dependencies
-yarn run bower install # install runtime dependencies
+yarn # install dependencies
 ```
 
 To start the frontend, run `yarn start`.
