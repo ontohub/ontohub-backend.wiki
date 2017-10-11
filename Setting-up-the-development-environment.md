@@ -47,14 +47,13 @@ The following repositories are needed:
       host    all             all             ::1/128                 trust
       ```
       The first line is the most important line. We have changed `peer` to `trust`.
-  * Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`. (Not needed under Ubuntu 16.04.)
-  * Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
-  * Create the development database by running `rails db:create && rails db:migrate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
+  * *All except Ubuntu >= 16.04*: Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
+  * *All except Ubuntu >= 16.04*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
+  * Create the development database by running `bundle exec rails db:recreate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
     This database is shared among the different projects.
-  * Create the test databases by running `RAILS_ENV=test rails db:create && RAILS_ENV=test rails db:migrate` in each directory of the projects
+  * Create the test databases by running `RAILS_ENV=test rails db:recreate` in each directory of the projects
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
-    * [hets-ontohub-adapter](https://github.com/ontohub/hets-ontohub-adapter)
 * Install **RabbitMQ** and plugins:
   * RabbitMQ
     * *macOS only*:
