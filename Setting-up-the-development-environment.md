@@ -51,7 +51,7 @@ The following repositories are needed:
   * *All except Ubuntu >= 16.04*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
   * Create the development database by running `bundle exec rails db:recreate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
     This database is shared among the different projects.
-  * Create the test databases by running `RAILS_ENV=test rails db:recreate` in each directory of the projects
+  * Create the test databases by running `RAILS_ENV=test bundle exec rails db:recreate` in each directory of the projects
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
 * Install **RabbitMQ** and plugins:
