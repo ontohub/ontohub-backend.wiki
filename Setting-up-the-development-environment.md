@@ -40,7 +40,7 @@ The following repositories are needed:
       To put it in autostart, run `sudo systemctl enable postgresql`.
       To remove it from autostart, run `sudo systemctl disable postgresql`.
     * *Ubuntu Linux*: `sudo apt-get install postgresql libpq-dev`.
-  * *Debian and Ubuntu*: Loosen the super user restrictions such that any user may connect to the database server as the super user: Let the following lines be the only uncommented lines in the `/etc/postgresql/X.Y/main/pg_hba.conf`
+  * *Debian and Ubuntu*: Loosen the super user restrictions such that any user may connect to the database server as the super user: Let the following lines be *the only uncommented lines* in the `/etc/postgresql/X.Y/main/pg_hba.conf`
       ```
       local   all             all                                     trust
       host    all             all             127.0.0.1/32            trust
