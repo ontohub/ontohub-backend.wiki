@@ -108,7 +108,8 @@ By default, yarn uses the same directories, that npm uses. This usually means th
 
 ```sh
 mkdir "$HOME/.npm-packages"
-echo 'NPM_PACKAGES="$HOME/.npm-packages"\nPATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
+echo 'NPM_PACKAGES="$HOME/.npm-packages"' >> ~/.bashrc # or ~/.zshrc
+echo 'PATH="$PATH:$NPM_PACKAGES/bin"' >> ~/.bashrc # or ~/.zshrc
 echo 'prefix=${HOME}/.npm-packages' >> ~/.npmrc
 ```
 
