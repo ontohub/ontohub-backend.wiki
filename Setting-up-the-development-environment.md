@@ -17,7 +17,7 @@ The following repositories are needed:
 * Install **Ruby**:
   * Install **chruby** according to the [chruby homepage](https://github.com/postmodern/chruby#install).
     This allows you to have several independent ruby versions installed in your home directory.
-    Do not forget to check the sections on [configuration](https://github.com/postmodern/chruby#configuration) and [auto-switching](https://github.com/postmodern/chruby#auto-switching)
+    Do not forget to check the sections on [configuration](https://github.com/postmodern/chruby#configuration) and [auto-switching](https://github.com/postmodern/chruby#auto-switching).
   * Install **ruby-install** according to the [ruby-install homepage](https://github.com/postmodern/ruby-install#install).
     This allows you to build ruby versions with chruby.
   * Install **ruby** by running `ruby-install "ruby-$(cat .ruby-version)"` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
