@@ -121,3 +121,10 @@ Manages authorisation.
 # Models
 Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models. The greyed-out classes in the right are not yet implemented at all. Most of the other classes are in preparation, but don't have a public HTTP-API yet.
 ![models](https://user-images.githubusercontent.com/339751/31355997-a9ccfad4-ad3c-11e7-9abc-746dc7ae6ddd.png)
+
+# Editing the Diagrams
+The architecture diagram and the models class diagram are created with [draw.io](https://www.draw.io).
+You can edit them directly in this web application.
+Please pay attention when exporting the edited diagram to PNG and check the box "Include a copy of my diagram" (see the screenshot below). Otherwise, the resulting PNG file will not be editable with draw.io.
+
+<img width="389" alt="exporting the png" src="https://user-images.githubusercontent.com/339751/31840321-1f46c604-b5e5-11e7-98e7-d3a9291a06db.png">
