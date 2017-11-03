@@ -70,6 +70,8 @@ The following repositories are needed:
     * *Ubuntu Linux*: `sudo apt-get install rabbitmq-server`
   * Enable the plugin `rabbitmq_recent_history_exchange`:
     * *macOS*: `/usr/local/opt/rabbitmq/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
+    * *debian*: `/usr/sbin/rabbitmq-plugins enable rabbitmq_management`
+      `/usr/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
     * *other systems*: `rabbitmq-plugins enable rabbitmq_recent_history_exchange`
 * Install **phantomjs**. This is used for the frontend tests.
   * *macOS*: `brew install phantomjs`.
