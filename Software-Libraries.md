@@ -17,7 +17,7 @@ This is not sorted/grouped properly, but it's a start:
 * strip_attributes: backend/models
 * rest-client: hets-ontohub-adapter, hets-rabbitmq-wrapper
 * elasticsearch-*: models (chewy instead of elasticsearch-rails)
-* gitlab_git: backend
+* bringit: backend
 
 --
 
