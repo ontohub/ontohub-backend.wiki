@@ -49,7 +49,7 @@ The following repositories are needed:
       The first line is the most important line. We have changed `peer` to `trust`. Make sure that no line with `peer` remains. After these changes, run `sudo service postgresql restart`.
   * *All except Ubuntu >= 16.04*: Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
   * *All except Ubuntu >= 16.04*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
-  * Run `bundle install` to install the dependencies in each directory of the projects
+  * Run `bundle` to install the dependencies in each directory of the projects
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
   * Create the development database by running `bundle exec rails db:recreate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
@@ -103,7 +103,7 @@ bundle config --local local.graphql-pundit <absolute path to the graphql-pundit 
 In each repository (except `ontohub-frontend`), starting with `ontohub-models`, run the following command to install all the dependencies:
 
 ```sh
-bundle install
+bundle
 ```
 
 ## Configure the global yarn package directory
