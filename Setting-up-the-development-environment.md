@@ -8,12 +8,12 @@ The following repositories are needed:
 - [ontohub-models](https://github.com/ontohub/ontohub-models)
 - [ontohub-git-shell](https://github.com/ontohub/ontohub-git-shell)
 - [hets-agent](https://github.com/ontohub/hets-agent)
-- [gitlab_git](https://github.com/ontohub/gitlab_git)
+- [bringit](https://github.com/ontohub/bringit)
 - [graphql-pundit](https://github.com/ontohub/graphql-pundit)
 
 ## Set up the development dependencies
 * *macOS only*: Install **Homebrew** according to the "Install Homebrew" section at [http://brew.sh](http://brew.sh/).
-* *Debian only*: Install development libraries: `sudo apt-get install cmake libicu-dev`
+* *Debian only*: Install development libraries: `sudo apt install cmake libicu-dev`
 * Install **Ruby**:
   * Install **chruby** according to the [chruby homepage](https://github.com/postmodern/chruby#install).
     This allows you to have several independent ruby versions installed in your home directory.
@@ -39,7 +39,7 @@ The following repositories are needed:
     * *Arch Linux*: `sudo pacman -Sy postgresql`.
       To put it in autostart, run `sudo systemctl enable postgresql`.
       To remove it from autostart, run `sudo systemctl disable postgresql`.
-    * *Ubuntu Linux*: `sudo apt-get install postgresql libpq-dev`.
+    * *Ubuntu Linux*: `sudo apt install postgresql libpq-dev`.
   * *Debian and Ubuntu*: Loosen the super user restrictions such that any user may connect to the database server as the super user: Let the following lines be *the only uncommented lines* in the `/etc/postgresql/X.Y/main/pg_hba.conf`
       ```
       local   all             all                                     trust
@@ -67,7 +67,7 @@ The following repositories are needed:
     * *Arch Linux*: `sudo pacman -Sy rabbitmq`.
       To put it in autostart, run `sudo systemctl enable rabbitmq`.
       To remove it from autostart, run `sudo systemctl disable rabbitmq`.
-    * *Ubuntu Linux*: `sudo apt-get install rabbitmq-server`
+    * *Ubuntu Linux*: `sudo apt install rabbitmq-server`
   * Enable the plugin `rabbitmq_recent_history_exchange`:
     * *macOS*: `/usr/local/opt/rabbitmq/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
     * *debian*: `/usr/sbin/rabbitmq-plugins enable rabbitmq_management`
@@ -76,7 +76,7 @@ The following repositories are needed:
 * Install **phantomjs**. This is used for the frontend tests.
   * *macOS*: `brew install phantomjs`.
   * *Arch Linux*: `sudo pacman -Sy phantomjs`.
-  * *Ubuntu Linux*: `sudo apt-get install phantomjs`.
+  * *Ubuntu Linux*: `sudo apt install phantomjs`.
 * Install **Elasticsearch**:
   * *macOS*: `brew install elasticsearch`.
     To put it in autostart, run `brew services start elasticsearch`.
@@ -88,7 +88,7 @@ The following repositories are needed:
 * Install **Hets**:
   * *macOS*: First, obtain the package repository with `brew tap spechub/hets` and then, install Hets with `brew install hets-desktop` (with GUI) or `brew install hets-server` (without GUI).
   * *Arch Linux*: Install `hets-desktop` (with GUI) or `hets-server` (without GUI) from the AUR.
-  * *Ubuntu Linux*: Run `sudo apt-get install hets-desktop` (with GUI) or `sudo apt-get install hets-server` (without GUI).
+  * *Ubuntu Linux*: Run `sudo apt install hets-desktop` (with GUI) or `sudo apt install hets-server` (without GUI).
 
 ## Initialize backend repository
 
@@ -96,7 +96,7 @@ To use the local repository of our gems, run the following command:
 
 ```sh
 bundle config --local local.ontohub-models <absolute path to the ontohub-models repository>
-bundle config --local local.gitlab_git <absolute path to the gitlab_git repository>
+bundle config --local local.bringit <absolute path to the bringit repository>
 bundle config --local local.graphql-pundit <absolute path to the graphql-pundit repository>
 ```
 
