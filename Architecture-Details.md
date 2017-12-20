@@ -69,7 +69,7 @@ The main service that serves the data for the frontend and other clients via the
 * [rails](http://rubyonrails.org): The base framework
 * [ontohub-models](https://github.com/ontohub/ontohub-models) to use the models.
 * [puma](http://puma.io): Web-server
-* [gitlab_git](https://github.com/ontohub/gitlab_git): The git layer
+* [bringit](https://github.com/ontohub/bringit): The git layer
 * [active_model_serializers](https://github.com/rails-api/active_model_serializers): The serialization library for JSON API
 * [config](https://github.com/railsconfig/config) allows to use `settings.local.yml`, `settings/development.yml`, `settings/development.local.yml`, etc.
 * [jwt](https://github.com/jwt/ruby-jwt): Authentication library for the API
