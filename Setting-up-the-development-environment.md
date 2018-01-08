@@ -82,10 +82,10 @@ The following repositories are needed:
     To put it in autostart, run `sudo systemctl enable elasticsearch`.
     To remove it from autostart, run `sudo systemctl disable elasticsearch`.
   * *Ubuntu Linux*: Install from APT repository as described on the [Elasticsearch installation page](https://www.elastic.co/guide/en/elasticsearch/reference/5.0/deb.html).
-* Install **Hets**:
-  * *macOS*: First, obtain the package repository with `brew tap spechub/hets` and then, install Hets with `brew install hets-desktop` (with GUI) or `brew install hets-server` (without GUI).
-  * *Arch Linux*: Install `hets-desktop` (with GUI) or `hets-server` (without GUI) from the AUR.
-  * *Ubuntu Linux*: Run `sudo apt install hets-desktop` (with GUI) or `sudo apt install hets-server` (without GUI).
+* Install **Hets-Server** (*not desktop*):
+  * *macOS*: First, obtain the package repository with `brew tap spechub/hets` and then, install Hets with `brew install hets-server`.
+  * *Arch Linux*: Install `hets-server` from the AUR.
+  * *Ubuntu Linux*: Run `sudo apt install hets-server`.
 
 ## Initialize backend repository
 
