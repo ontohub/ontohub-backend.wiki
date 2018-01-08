@@ -73,10 +73,7 @@ The following repositories are needed:
     * *debian*: `/usr/sbin/rabbitmq-plugins enable rabbitmq_management`
       `/usr/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
     * *other systems*: `rabbitmq-plugins enable rabbitmq_recent_history_exchange`
-* Install **phantomjs**. This is used for the frontend tests.
-  * *macOS*: `brew install phantomjs`.
-  * *Arch Linux*: `sudo pacman -Sy phantomjs`.
-  * *Ubuntu Linux*: `sudo apt install phantomjs`.
+* Install **Chome/Chromium**. This is used for the frontend tests.
 * Install **Elasticsearch**:
   * *macOS*: `brew install elasticsearch`.
     To put it in autostart, run `brew services start elasticsearch`.
