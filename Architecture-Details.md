@@ -106,12 +106,13 @@ As soon as the Job completes, the HetsAgent sends a job to the OMS indexer (via 
 * [bunny](http://rubybunny.info) to interface with RabbitMQ.
 
 
-## OMS-Indexer
+## Indexer
 
 It creates the index for the search engine Elasticsearch.
 
 #### Notable libraries to be used
 * [ontohub-models](https://github.com/ontohub/ontohub-models) to use the models.
+* [chewy](https://github.com/toptal/chewy) to write to the Elasticsearch index.
 
 
 ## Ontohub-Git-Shell
