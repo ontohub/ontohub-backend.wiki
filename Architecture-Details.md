@@ -68,6 +68,7 @@ The main service that serves the data for the frontend and other clients via the
 #### Notable libraries used
 * [rails](http://rubyonrails.org): The base framework
 * [ontohub-models](https://github.com/ontohub/ontohub-models) to use the models.
+* [chewy](https://github.com/toptal/chewy) to search in the Elasticsearch index.
 * [puma](http://puma.io): Web-server
 * [bringit](https://github.com/ontohub/bringit): The git layer
 * [active_model_serializers](https://github.com/rails-api/active_model_serializers): The serialization library for JSON API
