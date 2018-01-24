@@ -1,5 +1,5 @@
 # Architecture Diagram
-![architecture](https://user-images.githubusercontent.com/339751/30968461-b7e4374e-a45f-11e7-88cc-bca446b88f2e.png)
+![architecture](https://user-images.githubusercontent.com/339751/35332571-a5ff5c12-010b-11e8-9e7d-12b6466fa97b.png)
 
 The above diagram displays the general architecture of the Ontohub Application.
 It presents all essential layers and components.
