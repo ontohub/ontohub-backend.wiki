@@ -8,6 +8,8 @@ The following repositories are needed:
 - [ontohub-models](https://github.com/ontohub/ontohub-models)
 - [ontohub-git-shell](https://github.com/ontohub/ontohub-git-shell)
 - [hets-agent](https://github.com/ontohub/hets-agent)
+- [indexer](https://github.com/ontohub/indexer)
+- [index](https://github.com/ontohub/index)
 - [bringit](https://github.com/ontohub/bringit)
 - [graphql-pundit](https://github.com/ontohub/graphql-pundit)
 
@@ -23,7 +25,7 @@ The following repositories are needed:
   * Install **ruby** by running `ruby-install "ruby-$(cat .ruby-version)"` in the directory of a ruby-based project (e.g. in [ontohub-backend](https://github.com/ontohub/ontohub-backend)).
   * Install **bundler**: `gem install bundler`.
   * Install **[rubocop](https://github.com/bbatsov/rubocop)** linter: `gem install rubocop`.
-  * Optional: Install **[httpie](https://github.com/jakubroztocil/httpie)** to get more beatuiful JSON output when making HTTP requests from the console.
+  * Optional: Install **[httpie](https://github.com/jakubroztocil/httpie)** to get more beautiful JSON output when making HTTP requests from the console.
     Read their Readme file.
 * Install frontend dependencies (Javascript):
   * Install **[Yarn package manager](https://yarnpkg.com/en/docs/install)**
@@ -89,10 +91,11 @@ The following repositories are needed:
 
 ## Initialize backend repository
 
-To use the local repository of our gems, run the following command:
+To use the local repository of our gems, run the following commands:
 
 ```sh
 bundle config --local local.ontohub-models <absolute path to the ontohub-models repository>
+bundle config --local local.index <absolute path to the index repository>
 bundle config --local local.bringit <absolute path to the bringit repository>
 bundle config --local local.graphql-pundit <absolute path to the graphql-pundit repository>
 ```
