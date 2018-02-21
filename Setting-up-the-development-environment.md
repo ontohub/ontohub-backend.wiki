@@ -75,9 +75,9 @@ The following repositories are needed:
     * *debian*: `/usr/sbin/rabbitmq-plugins enable rabbitmq_management`
       `/usr/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
     * *other systems*: `rabbitmq-plugins enable rabbitmq_recent_history_exchange`
-  * Set up the virtual host:
-    * `rabbitmqctl add_vhost ontohub_development`
-    * `rabbitmqctl set_permissions -p ontohub_development guest ".*" ".*" ".*"`
+  * Set up the virtual host (for Debian, it is `/usr/sbin/rabbitmqctl`):
+    * `sudo rabbitmqctl add_vhost ontohub_development`
+    * `sudo rabbitmqctl set_permissions -p ontohub_development guest ".*" ".*" ".*"`
     * Adjust these for a production environment. The default virtual host for the production environment is `ontohub`.
 * Install **Chome/Chromium**. This is used for the frontend tests.
 * Install **Elasticsearch**:
