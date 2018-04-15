@@ -122,7 +122,7 @@ Manages authorisation.
 
 # Models
 Here is an overview of the models. It's not entirely correct, but tries to represent the backend view of the models. The greyed-out classes in the right are not yet implemented at all. Most of the other classes are in preparation, but don't have a public HTTP-API yet.
-![models](https://user-images.githubusercontent.com/339751/31355997-a9ccfad4-ad3c-11e7-9abc-746dc7ae6ddd.png)
+![models](https://user-images.githubusercontent.com/339751/38777076-413c3cba-40a2-11e8-8b46-9478ebd92822.png)
 
 # Editing the Diagrams
 The architecture diagram and the models class diagram are created with [draw.io](https://www.draw.io).
