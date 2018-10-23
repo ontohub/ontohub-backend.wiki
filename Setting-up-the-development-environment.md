@@ -57,7 +57,7 @@ The following repositories are needed:
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
   * Create the development database by running `bundle exec rails db:recreate` in the [ontohub-backend](https://github.com/ontohub/ontohub-backend) project directory.
     This database is shared among the different projects.
-  * Create the test databases by running `RAILS_ENV=test bundle exec rails db:recreate` in each directory of the projects
+  * Create the test databases by running `RAILS_ENV=test bundle exec rails db:recreate` in each directory of the projects (Note: You may need to install `subversion` and/or `git-svn`
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
 * Install **RabbitMQ** and plugins:
