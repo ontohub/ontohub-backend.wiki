@@ -51,7 +51,7 @@ The following repositories are needed:
       The first line is the most important line. We have changed `peer` to `trust`. Make sure that no line with `peer` remains. After these changes, run `sudo service postgresql restart`.
   * *All except Ubuntu >= 16.04*: Initialize the database directory with `initdb /usr/local/var/postgres -E utf8`.
     * Debian user need to first login in as root with `su` (Note: `sudo` does *not* work in this case). Then login as the user `postgres` with `su - postgres`. Then create the database with `/usr/lib/postgresql/X.Y/bin/initdb -E utf8 --locale=en_US.utf8`
-  * *All except Ubuntu >= 16.04*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
+  * *All except Ubuntu >= 16.04 and Debian*: Create the database user that is used by Ontohub with `createuser -d -w -s postgres`.
   * Run `bundle` to install the dependencies in each directory of the projects
     * [ontohub-backend](https://github.com/ontohub/ontohub-backend)
     * [ontohub-models](https://github.com/ontohub/ontohub-models)
