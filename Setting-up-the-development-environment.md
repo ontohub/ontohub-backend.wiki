@@ -73,8 +73,8 @@ The following repositories are needed:
     * *Ubuntu Linux*: `sudo apt install rabbitmq-server`
   * Enable the plugin `rabbitmq_recent_history_exchange`:
     * *macOS*: `/usr/local/opt/rabbitmq/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
-    * *debian*: `/usr/sbin/rabbitmq-plugins enable rabbitmq_management`
-      `/usr/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
+    * *debian*: `sudo  /usr/sbin/rabbitmq-plugins enable rabbitmq_management`
+      `sudo /usr/sbin/rabbitmq-plugins enable rabbitmq_recent_history_exchange`
     * *other systems*: `rabbitmq-plugins enable rabbitmq_recent_history_exchange`
   * Set up the virtual host (for Debian, it is `/usr/sbin/rabbitmqctl`):
     * `sudo rabbitmqctl add_vhost ontohub_development`
